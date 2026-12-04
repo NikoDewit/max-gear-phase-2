@@ -84,3 +84,74 @@ $$;
 create trigger on_auth_user_created
   after insert on auth.users
   for each row execute procedure public.handle_new_user();
+
+-- Helper: is the current user an admin?
+-- security definer lets it read profiles without triggering the profiles policies again
+create or replace function public.is_admin()
+returns boolean
+language sql
+stable
+security definer set search_path = ''
+as $$
+  select exists (
+    select 1 from public.profiles
+    where id = (select auth.uid()) and role = 'admin'
+  );
+$$;
+
+-- PROFILES: users see and edit only their own row, admins can read everyone
+create policy "Users read own profile"
+  on public.profiles for select
+  using ((select auth.uid()) = id);
+
+create policy "Admins read all profiles"
+  on public.profiles for select
+  using (public.is_admin());
+
+create policy "Users update own profile"
+  on public.profiles for update
+  using ((select auth.uid()) = id)
+  with check ((select auth.uid()) = id);
+
+-- Users may change their name only, never their role
+revoke update on public.profiles from authenticated;
+grant update (full_name) on public.profiles to authenticated;
+
+-- PRODUCTS: only admins can add, edit, or delete
+create policy "Admins insert products"
+  on public.products for insert
+  with check (public.is_admin());
+
+create policy "Admins update products"
+  on public.products for update
+  using (public.is_admin())
+  with check (public.is_admin());
+
+create policy "Admins delete products"
+  on public.products for delete
+  using (public.is_admin());
+
+-- PRODUCT SIZES: same rules as products
+create policy "Admins insert product sizes"
+  on public.product_sizes for insert
+  with check (public.is_admin());
+
+create policy "Admins update product sizes"
+  on public.product_sizes for update
+  using (public.is_admin())
+  with check (public.is_admin());
+
+create policy "Admins delete product sizes"
+  on public.product_sizes for delete
+  using (public.is_admin());
+
+-- CART and WISHLIST: each user manages only their own rows
+create policy "Users manage own cart"
+  on public.cart_items for all
+  using ((select auth.uid()) = user_id)
+  with check ((select auth.uid()) = user_id);
+
+create policy "Users manage own wishlist"
+  on public.wishlist_items for all
+  using ((select auth.uid()) = user_id)
+  with check ((select auth.uid()) = user_id);
