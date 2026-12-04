@@ -67,3 +67,20 @@ create policy "Anyone can read products"
   on public.products for select using (true);
 create policy "Anyone can read product sizes"
   on public.product_sizes for select using (true);
+
+-- Create a profile row automatically for every new user
+create or replace function public.handle_new_user()
+returns trigger
+language plpgsql
+security definer set search_path = ''
+as $$
+begin
+  insert into public.profiles (id, email, full_name)
+  values (new.id, new.email, new.raw_user_meta_data ->> 'full_name');
+  return new;
+end;
+$$;
+
+create trigger on_auth_user_created
+  after insert on auth.users
+  for each row execute procedure public.handle_new_user();
