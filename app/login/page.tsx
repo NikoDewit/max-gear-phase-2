@@ -47,7 +47,11 @@ export default function LoginPage() {
     if (error) {
       setError("Invalid email or password.");
     } else {
-      router.push("/");
+      // Go back to the page the user originally wanted, if it's a safe on-site path
+      const next = new URLSearchParams(window.location.search).get("next");
+      const safeNext =
+        next && next.startsWith("/") && !next.startsWith("//") ? next : "/";
+      router.push(safeNext);
       router.refresh();
     }
   }
