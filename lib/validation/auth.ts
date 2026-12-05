@@ -22,3 +22,8 @@ export const loginSchema = z.object({
   email: z.email("Please enter a valid email address."),
   password: z.string().min(1, "Please enter your password."),
 });
+
+// Rules for updating a profile (users may change their name only, never their role)
+export const profileUpdateSchema = z.object({
+  fullName: z.string().trim().min(1, "Please enter your name.").max(100),
+});
