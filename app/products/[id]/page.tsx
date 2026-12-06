@@ -7,10 +7,11 @@
 // pick a size with React state. The Add to cart and Add to wishlist buttons
 // send POST requests to /api/cart and /api/wishlist, and logged-out users are
 // sent to the login page. It shows a loading message while waiting and a
-// message after each action so the user knows if it worked.
+// message after each action so the user knows if it worked. The page is
+// wrapped in Suspense because it reads the id from the URL at runtime.
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 
 // shape of the data that comes back from the api
@@ -28,7 +29,17 @@ type Product = {
   product_sizes: ProductSize[];
 };
 
+// the page itself, wrapped in suspense since it reads the id from the url
 export default function ProductPage() {
+  return (
+    <Suspense fallback={<p className="p-6 text-gray-600">Loading product...</p>}>
+      <ProductDetails />
+    </Suspense>
+  );
+}
+
+// loads and shows the product
+function ProductDetails() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
 
