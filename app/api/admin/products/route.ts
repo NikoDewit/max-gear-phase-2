@@ -19,7 +19,6 @@ import {
   productDeleteSchema,
 } from "@/lib/validation/products";
 
-
 // GET /api/admin/products: retrieve products and their stock for administrators
 export async function GET() {
   // Confirm that the requester is an administrator
@@ -48,7 +47,6 @@ export async function GET() {
 
   return NextResponse.json({ products: data });
 }
-
 
 // POST /api/admin/products: create a product and its sizes
 export async function POST(request: Request) {
@@ -176,6 +174,29 @@ export async function PUT(request: Request) {
     );
   }
 
+  // Retrieve the product's current sizes before reconciling inventory
+  const { data: existingSizes, error: existingSizesError } =
+    await auth.supabase
+      .from("product_sizes")
+      .select("id, size")
+      .eq("product_id", id);
+
+  if (existingSizesError || !existingSizes) {
+    return NextResponse.json(
+      { error: "Product details were saved, but existing sizes could not be retrieved." },
+      { status: 500 },
+    );
+  }
+
+  // Identify existing sizes that were removed from the submitted form
+  const submittedSizes = new Set(
+    sizes.map((item) => item.size.toLowerCase()),
+  );
+
+  const sizeIdsToDelete = existingSizes
+    .filter((item) => !submittedSizes.has(item.size.toLowerCase()))
+    .map((item) => item.id);
+
   // Update existing sizes or add new sizes
   const sizeRecords = sizes.map((item) => ({
     product_id: id,
@@ -194,6 +215,21 @@ export async function PUT(request: Request) {
       { error: "Product details were saved, but stock could not be updated." },
       { status: 500 },
     );
+  }
+
+  // Delete sizes that were removed from the form
+  if (sizeIdsToDelete.length > 0) {
+    const { error: deleteSizesError } = await auth.supabase
+      .from("product_sizes")
+      .delete()
+      .in("id", sizeIdsToDelete);
+
+    if (deleteSizesError) {
+      return NextResponse.json(
+        { error: "Product was updated, but removed sizes could not be deleted." },
+        { status: 500 },
+      );
+    }
   }
 
   return NextResponse.json({

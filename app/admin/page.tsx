@@ -3,7 +3,7 @@
  * Name: Daniel Carpintero
  * Date: 2026-12-07
  * Description: This file creates the MaxGear administrator product dashboard
- * and product creation form. It accepts product information, including names,
+ * and product creation and editing form. It accepts product information, including names,
  * descriptions, prices, brands, categories, image URLs, release dates, sizes,
  * and stock quantities. It processes form submissions using React state,
  * Zod validation, and asynchronous requests to the protected admin products
@@ -80,10 +80,18 @@ export default function AdminPage() {
   const [formValues, setFormValues] =
     useState<ProductFormValues>(initialFormValues);
 
+  // Track which product is being edited; null means create mode
+  const [editingProductId, setEditingProductId] = useState<number | null>(null);
+
   // Track product submission feedback
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState("");
   const [formSuccess, setFormSuccess] = useState("");
+
+  // Track product deletion feedback and the product being deleted
+  const [deletingProductId, setDeletingProductId] = useState<number | null>(null);
+  const [deleteError, setDeleteError] = useState("");
+  const [deleteSuccess, setDeleteSuccess] = useState("");
 
   // Retrieve products and stock from the protected API
   const loadProducts = useCallback(async () => {
@@ -163,7 +171,83 @@ export default function AdminPage() {
     }));
   }
 
-  // Validate and submit a new product to the admin API
+  // Load a selected product into the form for editing
+  function handleEditProduct(product: Product) {
+    setEditingProductId(product.id);
+    setFormValues({
+      name: product.name,
+      description: product.description ?? "",
+      price: String(product.price),
+      brand: product.brand ?? "",
+      sport: product.sport ?? "",
+      category: product.category ?? "",
+      image_url: product.image_url ?? "",
+      release_date: product.release_date ?? "",
+      sizes: product.product_sizes.map((item) => ({
+        size: item.size,
+        stock: String(item.stock),
+      })),
+    });
+    setFormError("");
+    setFormSuccess("");
+    document.getElementById("product-form")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }
+
+  // Reset the form and return to product creation mode
+  function handleCancelEdit() {
+    setEditingProductId(null);
+    setFormValues(initialFormValues);
+    setFormError("");
+    setFormSuccess("");
+  }
+
+  // Delete a product after the administrator confirms the action
+  async function handleDeleteProduct(product: Product) {
+    const confirmed = window.confirm(
+      `Are you sure you want to delete "${product.name}"? This will also delete its size and stock records.`,
+    );
+
+    if (!confirmed) return;
+
+    setDeletingProductId(product.id);
+    setDeleteError("");
+    setDeleteSuccess("");
+
+    try {
+      const response = await fetch("/api/admin/products", {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ id: product.id }),
+      });
+
+      const body = await response.json();
+
+      if (!response.ok) {
+        throw new Error(body.error ?? "Could not delete the product.");
+      }
+
+      // Exit edit mode if the deleted product was being edited
+      if (editingProductId === product.id) {
+        handleCancelEdit();
+      }
+
+      setDeleteSuccess(`"${product.name}" was deleted successfully.`);
+      await loadProducts();
+    } catch (err) {
+      setDeleteError(
+        err instanceof Error ? err.message : "Something went wrong while deleting the product.",
+      );
+    } finally {
+      setDeletingProductId(null);
+    }
+  }
+
+  // Validate and submit a new or updated product to the admin API
   async function handleProductSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
@@ -181,32 +265,47 @@ export default function AdminPage() {
     setSubmitting(true);
 
     try {
-      // Send validated product information to the protected API
+      // Choose POST for creation or PUT for editing
+      const method = editingProductId === null ? "POST" : "PUT";
+      const payload = editingProductId === null
+        ? validation.data
+        : { ...validation.data, id: editingProductId };
+
       const response = await fetch("/api/admin/products", {
-        method: "POST",
+        method,
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(validation.data),
+        body: JSON.stringify(payload),
       });
 
       const body = await response.json();
 
       if (!response.ok) {
-        throw new Error(body.error ?? "Could not create the product.");
+        throw new Error(
+          body.error ?? (editingProductId === null
+            ? "Could not create the product."
+            : "Could not update the product."),
+        );
       }
 
-      // Reset the form after successful product creation
+      // Reset the form after a successful create or update
+      const wasEditing = editingProductId !== null;
+      setEditingProductId(null);
       setFormValues(initialFormValues);
-      setFormSuccess("Product created successfully!");
+      setFormSuccess(
+        wasEditing
+          ? "Product updated successfully!"
+          : "Product created successfully!",
+      );
 
-      // Refresh the product catalogue to show the new product
+      // Refresh the product catalogue to show the saved changes
       await loadProducts();
     } catch (err) {
       setFormError(
         err instanceof Error
           ? err.message
-          : "Something went wrong while creating the product.",
+          : "Something went wrong while saving the product.",
       );
     } finally {
       setSubmitting(false);
@@ -245,14 +344,19 @@ export default function AdminPage() {
         </div>
       </header>
 
-      {/* Add product form */}
-      <section className="mb-10 rounded-lg border border-zinc-200 bg-white p-6">
+      {/* Add or edit product form */}
+      <section
+        id="product-form"
+        className="mb-10 scroll-mt-6 rounded-lg border border-zinc-200 bg-white p-6"
+      >
         <h2 className="mb-2 text-xl font-semibold text-zinc-900">
-          Add New Product
+          {editingProductId === null ? "Add New Product" : "Edit Product"}
         </h2>
 
         <p className="mb-6 text-sm text-zinc-600">
-          Enter the product information and its available sizes and stock.
+          {editingProductId === null
+            ? "Enter the product information and its available sizes and stock."
+            : "Update the product information, available sizes, and stock."}
         </p>
 
         <form onSubmit={handleProductSubmit} className="space-y-6">
@@ -542,14 +646,29 @@ export default function AdminPage() {
             </div>
           )}
 
-          {/* Submit the new product */}
-          <button
-            type="submit"
-            disabled={submitting}
-            className="rounded-md bg-zinc-900 px-5 py-3 text-sm font-semibold text-white hover:bg-zinc-700 disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            {submitting ? "Creating Product..." : "Create Product"}
-          </button>
+          {/* Submit the new or edited product */}
+          <div className="flex flex-wrap gap-3">
+            <button
+              type="submit"
+              disabled={submitting}
+              className="rounded-md bg-zinc-900 px-5 py-3 text-sm font-semibold text-white hover:bg-zinc-700 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {submitting
+                ? editingProductId === null ? "Creating Product..." : "Saving Changes..."
+                : editingProductId === null ? "Create Product" : "Save Changes"}
+            </button>
+
+            {editingProductId !== null && (
+              <button
+                type="button"
+                onClick={handleCancelEdit}
+                disabled={submitting}
+                className="rounded-md border border-zinc-300 px-5 py-3 text-sm font-semibold text-zinc-700 hover:bg-zinc-100 disabled:opacity-50"
+              >
+                Cancel
+              </button>
+            )}
+          </div>
         </form>
       </section>
 
@@ -564,6 +683,25 @@ export default function AdminPage() {
             {products.length} products
           </span>
         </div>
+
+        {/* Product deletion feedback */}
+        {deleteError && (
+          <div
+            role="alert"
+            className="mb-4 rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700"
+          >
+            {deleteError}
+          </div>
+        )}
+
+        {deleteSuccess && (
+          <div
+            role="status"
+            className="mb-4 rounded-md border border-green-200 bg-green-50 p-3 text-sm text-green-700"
+          >
+            {deleteSuccess}
+          </div>
+        )}
 
         {/* Loading state */}
         {loading && (
@@ -604,7 +742,7 @@ export default function AdminPage() {
         {!loading && !error && products.length > 0 && (
           <div className="overflow-hidden rounded-lg border border-zinc-200">
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[750px] divide-y divide-zinc-200 text-left">
+              <table className="w-full min-w-[850px] divide-y divide-zinc-200 text-left">
                 <thead className="bg-zinc-50">
                   <tr>
                     <th className="px-5 py-3 text-xs font-semibold uppercase text-zinc-600">
@@ -625,6 +763,10 @@ export default function AdminPage() {
 
                     <th className="px-5 py-3 text-xs font-semibold uppercase text-zinc-600">
                       Total Stock
+                    </th>
+
+                    <th className="px-5 py-3 text-xs font-semibold uppercase text-zinc-600">
+                      Actions
                     </th>
                   </tr>
                 </thead>
@@ -675,6 +817,29 @@ export default function AdminPage() {
 
                       <td className="px-5 py-4 text-sm font-semibold text-zinc-900">
                         {getTotalStock(product.product_sizes)}
+                      </td>
+
+                      <td className="px-5 py-4">
+                        <div className="flex gap-2">
+                          <button
+                            type="button"
+                            onClick={() => handleEditProduct(product)}
+                            className="rounded border border-zinc-300 px-3 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-100"
+                          >
+                            Edit
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteProduct(product)}
+                            disabled={deletingProductId === product.id}
+                            className="rounded border border-red-200 px-3 py-2 text-sm font-medium text-red-700 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
+                          >
+                            {deletingProductId === product.id
+                              ? "Deleting..."
+                              : "Delete"}
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   ))}
