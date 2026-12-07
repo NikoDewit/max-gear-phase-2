@@ -1,1 +1,34 @@
 @import "tailwindcss";
+
+/* ---------- Stadium Night colour tokens ---------- */
+@theme {
+  /* Pitch — deep stadium-night navy: headers, nav, main text */
+  --color-pitch: #0b1f3a;
+  --color-pitch-light: #1e3a64; /* hover state for navy surfaces */
+
+  /* Blaze — basketball orange: the energy colour */
+  --color-blaze: #e85d04;      /* decorative / with pitch text only */
+  --color-blaze-dark: #c2410c; /* buttons with white text, links */
+
+  /* Trophy — scoreboard gold: sale badges, highlights (pitch text) */
+  --color-trophy: #ffc832;
+
+  /* Turf — field green: success, "in stock" */
+  --color-turf: #15803d;
+
+  /* Foul — penalty red: errors, "out of stock" */
+  --color-foul: #b91c1c;
+
+  /* Neutrals — chalk lines and the court floor */
+  --color-chalk: #f5f7fa; /* page background */
+  --color-line: #dde3ea;  /* borders, dividers */
+  --color-muted: #5b6b82; /* secondary text */
+}
+
+/* ---------- Base page colours ---------- */
+@layer base {
+  body {
+    background-color: var(--color-chalk);
+    color: var(--color-pitch);
+  }
+}
