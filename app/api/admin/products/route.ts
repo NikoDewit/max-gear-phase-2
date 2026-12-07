@@ -19,6 +19,37 @@ import {
   productDeleteSchema,
 } from "@/lib/validation/products";
 
+
+// GET /api/admin/products: retrieve products and their stock for administrators
+export async function GET() {
+  // Confirm that the requester is an administrator
+  const auth = await requireAdmin();
+  if (!auth.ok) return auth.response;
+
+  // Retrieve products together with their associated sizes and stock
+  const { data, error } = await auth.supabase
+    .from("products")
+    .select(`
+      *,
+      product_sizes (
+        id,
+        size,
+        stock
+      )
+    `)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    return NextResponse.json(
+      { error: "Could not retrieve products." },
+      { status: 500 },
+    );
+  }
+
+  return NextResponse.json({ products: data });
+}
+
+
 // POST /api/admin/products: create a product and its sizes
 export async function POST(request: Request) {
   // Confirm that the requester is an administrator

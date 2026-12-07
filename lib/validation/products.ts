@@ -29,10 +29,13 @@ const optionalDate = z.preprocess(
 // Validate each available size and its stock quantity
 const productSizeSchema = z.object({
   size: z.string().trim().min(1, "Please enter a size.").max(30),
-  stock: z.coerce
-    .number()
-    .int("Stock must be a whole number.")
-    .min(0, "Stock cannot be negative."),
+  stock: z.preprocess(
+    (value) => (value === "" || value === undefined ? undefined : value),
+    z.coerce
+      .number()
+      .int("Stock must be a whole number.")
+      .min(0, "Stock cannot be negative."),
+  ),
 });
 
 // Validate the product information submitted by an administrator
@@ -46,10 +49,13 @@ export const productSchema = z
 
     description: optionalText(2000),
 
-    price: z.coerce
-      .number()
-      .finite("Please enter a valid price.")
-      .min(0, "Price cannot be negative."),
+    price: z.preprocess(
+      (value) => (value === "" || value === undefined ? undefined : value),
+      z.coerce
+        .number()
+        .finite("Please enter a valid price.")
+        .min(0, "Price cannot be negative."),
+    ),
 
     brand: optionalText(100),
 
