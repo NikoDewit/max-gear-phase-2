@@ -141,17 +141,11 @@ export default function ProfilePage() {
     <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6 lg:px-8">
       {/* Page heading */}
       <div className="mb-8">
-        <p className="text-sm font-semibold uppercase tracking-wider text-blaze-dark">
-          MaxGear Account
-        </p>
 
         <h1 className="mt-2 text-3xl font-bold text-ink sm:text-4xl">
           My Account
         </h1>
 
-        <p className="mt-2 text-sm text-muted">
-          Manage your personal information and access your MaxGear services.
-        </p>
       </div>
 
       {/* Welcome section */}

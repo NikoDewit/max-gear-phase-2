@@ -316,17 +316,11 @@ export default function AdminPage() {
       {/* Dashboard heading and account actions */}
       <header className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wider text-muted">
-            MaxGear Administration
-          </p>
 
           <h1 className="mt-1 text-3xl font-bold text-ink">
             Product Management
           </h1>
 
-          <p className="mt-2 text-sm text-muted">
-            Create products and review your store inventory.
-          </p>
         </div>
 
         <div className="flex gap-3">
