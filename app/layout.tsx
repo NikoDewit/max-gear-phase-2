@@ -10,6 +10,8 @@
  */
 import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
+import type { ReactNode } from "react";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
 // Site-wide metadata
@@ -20,6 +22,11 @@ export const metadata: Metadata = {
 
 // Root html/body wrapper, with the header above every page
 export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: {
+  children: ReactNode;
+}) {
   return (
     <html lang="en" className="h-full antialiased">
       <body className="min-h-full flex flex-col">
