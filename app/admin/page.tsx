@@ -88,7 +88,9 @@ export default function AdminPage() {
   const [formSuccess, setFormSuccess] = useState("");
 
   // Track product deletion feedback and the product being deleted
-  const [deletingProductId, setDeletingProductId] = useState<number | null>(null);
+  const [deletingProductId, setDeletingProductId] = useState<number | null>(
+    null,
+  );
   const [deleteError, setDeleteError] = useState("");
   const [deleteSuccess, setDeleteSuccess] = useState("");
 
@@ -107,9 +109,7 @@ export default function AdminPage() {
 
       setProducts(body.products);
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Something went wrong.",
-      );
+      setError(err instanceof Error ? err.message : "Something went wrong.");
     } finally {
       setLoading(false);
     }
@@ -145,9 +145,7 @@ export default function AdminPage() {
     setFormValues((current) => ({
       ...current,
       sizes: current.sizes.map((item, itemIndex) =>
-        itemIndex === index
-          ? { ...item, [field]: value }
-          : item,
+        itemIndex === index ? { ...item, [field]: value } : item,
       ),
     }));
   }
@@ -164,9 +162,7 @@ export default function AdminPage() {
   function removeSize(index: number) {
     setFormValues((current) => ({
       ...current,
-      sizes: current.sizes.filter(
-        (_, itemIndex) => itemIndex !== index,
-      ),
+      sizes: current.sizes.filter((_, itemIndex) => itemIndex !== index),
     }));
   }
 
@@ -239,7 +235,9 @@ export default function AdminPage() {
       await loadProducts();
     } catch (err) {
       setDeleteError(
-        err instanceof Error ? err.message : "Something went wrong while deleting the product.",
+        err instanceof Error
+          ? err.message
+          : "Something went wrong while deleting the product.",
       );
     } finally {
       setDeletingProductId(null);
@@ -266,9 +264,10 @@ export default function AdminPage() {
     try {
       // Choose POST for creation or PUT for editing
       const method = editingProductId === null ? "POST" : "PUT";
-      const payload = editingProductId === null
-        ? validation.data
-        : { ...validation.data, id: editingProductId };
+      const payload =
+        editingProductId === null
+          ? validation.data
+          : { ...validation.data, id: editingProductId };
 
       const response = await fetch("/api/admin/products", {
         method,
@@ -282,9 +281,10 @@ export default function AdminPage() {
 
       if (!response.ok) {
         throw new Error(
-          body.error ?? (editingProductId === null
-            ? "Could not create the product."
-            : "Could not update the product."),
+          body.error ??
+            (editingProductId === null
+              ? "Could not create the product."
+              : "Could not update the product."),
         );
       }
 
@@ -573,11 +573,7 @@ export default function AdminPage() {
                       maxLength={30}
                       value={item.size}
                       onChange={(event) =>
-                        handleSizeChange(
-                          index,
-                          "size",
-                          event.target.value,
-                        )
+                        handleSizeChange(index, "size", event.target.value)
                       }
                       className="w-full rounded-md border border-line bg-chalk px-3 py-2 text-sm text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-blaze"
                       placeholder="e.g. Large or 170 cm"
@@ -600,11 +596,7 @@ export default function AdminPage() {
                       step="1"
                       value={item.stock}
                       onChange={(event) =>
-                        handleSizeChange(
-                          index,
-                          "stock",
-                          event.target.value,
-                        )
+                        handleSizeChange(index, "stock", event.target.value)
                       }
                       className="w-full rounded-md border border-line bg-chalk px-3 py-2 text-sm text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-blaze"
                       placeholder="0"
@@ -653,8 +645,12 @@ export default function AdminPage() {
               className="rounded-md bg-blaze-dark px-5 py-3 text-sm font-semibold text-on-accent hover:bg-blaze disabled:cursor-not-allowed disabled:opacity-50"
             >
               {submitting
-                ? editingProductId === null ? "Creating Product..." : "Saving Changes..."
-                : editingProductId === null ? "Create Product" : "Save Changes"}
+                ? editingProductId === null
+                  ? "Creating Product..."
+                  : "Saving Changes..."
+                : editingProductId === null
+                  ? "Create Product"
+                  : "Save Changes"}
             </button>
 
             {editingProductId !== null && (
@@ -674,13 +670,9 @@ export default function AdminPage() {
       {/* Product catalogue and inventory */}
       <section>
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-xl font-semibold text-ink">
-            Products
-          </h2>
+          <h2 className="text-xl font-semibold text-ink">Products</h2>
 
-          <span className="text-sm text-muted">
-            {products.length} products
-          </span>
+          <span className="text-sm text-muted">{products.length} products</span>
         </div>
 
         {/* Product deletion feedback */}
@@ -727,9 +719,7 @@ export default function AdminPage() {
         {/* Empty state */}
         {!loading && !error && products.length === 0 && (
           <div className="rounded-lg border border-line p-10 text-center">
-            <h3 className="font-semibold text-ink">
-              No products found
-            </h3>
+            <h3 className="font-semibold text-ink">No products found</h3>
 
             <p className="mt-2 text-sm text-muted">
               Your product catalogue is currently empty.
@@ -741,7 +731,7 @@ export default function AdminPage() {
         {!loading && !error && products.length > 0 && (
           <div className="overflow-hidden rounded-lg border border-line">
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[850px] divide-y divide-line text-left">
+              <table className="w-full min-w-212.5 divide-y divide-line text-left">
                 <thead className="bg-pitch-light text-white">
                   <tr>
                     <th className="px-5 py-3 text-xs font-semibold uppercase text-white">
@@ -774,9 +764,7 @@ export default function AdminPage() {
                   {products.map((product) => (
                     <tr key={product.id} className="hover:bg-chalk">
                       <td className="px-5 py-4">
-                        <p className="font-medium text-ink">
-                          {product.name}
-                        </p>
+                        <p className="font-medium text-ink">{product.name}</p>
 
                         <p className="mt-1 text-xs text-muted">
                           ID: {product.id}
@@ -808,9 +796,7 @@ export default function AdminPage() {
                             ))}
                           </div>
                         ) : (
-                          <span className="text-muted">
-                            No sizes
-                          </span>
+                          <span className="text-muted">No sizes</span>
                         )}
                       </td>
 

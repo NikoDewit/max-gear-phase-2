@@ -1,4 +1,3 @@
-
 /*
  * Name: Douglas Dickens
  * Date: 2026-12-07
@@ -23,11 +22,7 @@ export const metadata: Metadata = {
 };
 
 // Root html/body wrapper, with the header above every page
-export default function RootLayout({
-  children,
-}: {
-  children: ReactNode;
-}) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className="h-full antialiased">
       <body className="min-h-full flex flex-col">
