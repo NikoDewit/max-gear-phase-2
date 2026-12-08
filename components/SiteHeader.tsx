@@ -1,3 +1,4 @@
+
 /*
  * Name: Douglas Dickens
  * Date: 2026-12-07
@@ -5,14 +6,18 @@
  * The navigation bar shown at the top of every MaxGear page. It takes no props. The sport links come
  * from the database with getCatalogOptions, inside Suspense, so the rest of the header shows straight away.
  *
- * It shows the logo, a search box, and links to the shop, wishlist, cart and account pages, with a row of
- * sport links underneath for every sport that has products. The search box is a plain HTML form that sends
- * the user to /shop?q=their-search, so it works without any JavaScript. It outputs a dark header that wraps
- * neatly onto extra lines on small phone screens.
+ * It shows the logo, a search box, and links to the shop, wishlist, cart and account pages, and an
+ * Admin link for administrator accounts. Logged-in users also see a log-out button.
+ * The search box is a plain HTML form that sends the user to /shop?q=their-search, so it works without
+ * any JavaScript. It outputs a dark header that wraps neatly onto extra lines on small phone screens.
  */
+
 import { Suspense } from "react";
+import { connection } from "next/server";
 import Link from "next/link";
+import { createClient } from "@/lib/supabase/server";
 import { getCatalogOptions } from "@/lib/catalog-server";
+import LogoutButton from "@/components/LogoutButton";
 
 // links on the right side of the header
 const NAV_LINKS = [
@@ -22,7 +27,29 @@ const NAV_LINKS = [
   { href: "/profile", label: "Account" },
 ];
 
-export default function SiteHeader() {
+export default async function SiteHeader() {
+  // Wait until request time before accessing authentication data
+  await connection();
+
+  // Check whether the current user is logged in
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  let isAdmin = false;
+
+  // Check the user's role if they are logged in
+  if (user) {
+    const { data: profile } = await supabase
+      .from("profiles")
+      .select("role")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    isAdmin = profile?.role === "admin";
+  }
+
   return (
     <header className="bg-pitch text-white">
       {/* Top row: logo, search, links */}
@@ -46,12 +73,32 @@ export default function SiteHeader() {
           />
         </form>
 
-        <nav className="ml-auto flex gap-4 text-sm font-semibold">
-          {NAV_LINKS.map((link) => (
-            <Link key={link.href} href={link.href} className="hover:text-blaze">
-              {link.label}
+        <nav className="ml-auto flex flex-wrap items-center gap-4 text-sm font-semibold">
+          {NAV_LINKS
+            .filter(
+              (link) =>
+                !isAdmin ||
+                (link.href !== "/wishlist" && link.href !== "/cart"),
+            )
+            .map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="hover:text-blaze"
+              >
+                {link.label}
+              </Link>
+            ))}
+
+          {/* Only show the Admin link to administrator accounts */}
+          {isAdmin && (
+            <Link href="/admin" className="hover:text-blaze">
+              Admin
             </Link>
-          ))}
+          )}
+
+          {/* Only show the logout button when someone is logged in */}
+          {user && <LogoutButton />}
         </nav>
       </div>
 
