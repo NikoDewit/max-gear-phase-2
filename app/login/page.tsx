@@ -6,7 +6,8 @@
  * to verify the credentials and start a session stored in cookies. It outputs
  * an error message if the details are wrong, or redirects the user to the
  * home page after a successful log-in. The page refreshes afterward so the
- * rest of the app picks up the new session.
+ * rest of the app picks up the new session. The layout uses the shared
+ * Stadium Night colour tokens from globals.css.
  */
 "use client";
 
@@ -57,41 +58,85 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="mx-auto mt-16 w-full max-w-md px-4">
-      <h1 className="mb-6 text-2xl font-bold">Log in</h1>
+    <main className="mx-auto w-full max-w-md flex-1 px-4 py-12 sm:py-16">
+      {/* Heading */}
+      <div className="mb-6 text-center">
+        <h1 className="mt-2 text-3xl font-bold text-ink">Log in</h1>
+      </div>
 
-      <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
-        <input
-          type="email"
-          placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-          className="rounded border p-2"
-        />
-        <input
-          type="password"
-          placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-          className="rounded border p-2"
-        />
+      {/* Log-in card */}
+      <section className="overflow-hidden rounded-xl border border-line bg-surface">
+        <div className="h-2 bg-blaze-dark" />
 
-        {error && <p className="text-sm text-red-600">{error}</p>}
-
-        <button
-          type="submit"
-          disabled={loading}
-          className="rounded bg-black p-2 text-white disabled:opacity-50"
+        <form
+          onSubmit={handleSubmit}
+          noValidate
+          className="flex flex-col gap-5 p-6 sm:p-8"
         >
-          {loading ? "Logging in..." : "Log in"}
-        </button>
-      </form>
+          <div>
+            <label
+              htmlFor="email"
+              className="mb-2 block text-sm font-semibold text-ink"
+            >
+              Email
+            </label>
+            <input
+              id="email"
+              type="email"
+              autoComplete="email"
+              placeholder="you@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              className="w-full rounded-lg border border-line bg-chalk px-4 py-3 text-sm text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-blaze"
+            />
+          </div>
 
-      <p className="mt-4 text-sm">
+          <div>
+            <label
+              htmlFor="password"
+              className="mb-2 block text-sm font-semibold text-ink"
+            >
+              Password
+            </label>
+            <input
+              id="password"
+              type="password"
+              autoComplete="current-password"
+              placeholder="Your password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              className="w-full rounded-lg border border-line bg-chalk px-4 py-3 text-sm text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-blaze"
+            />
+          </div>
+
+          {/* Error message */}
+          {error && (
+            <div
+              role="alert"
+              className="rounded-lg border border-foul/40 bg-foul/10 p-3 text-sm font-medium text-foul"
+            >
+              {error}
+            </div>
+          )}
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="rounded-lg bg-blaze-dark px-6 py-3 text-sm font-semibold text-on-accent transition hover:bg-blaze disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {loading ? "Logging in..." : "Log in"}
+          </button>
+        </form>
+      </section>
+
+      <p className="mt-6 text-center text-sm text-muted">
         New to MaxGear?{" "}
-        <Link href="/signup" className="underline">
+        <Link
+          href="/signup"
+          className="font-semibold text-blaze-dark hover:underline"
+        >
           Create an account
         </Link>
       </p>

@@ -25,9 +25,7 @@ export default function Home() {
           <h1 className="mb-4 text-3xl font-extrabold sm:text-5xl">
             Play harder with MaxGear
           </h1>
-          <p className="mb-6 max-w-xl text-white/80">
-            Skates, cleats, jerseys and equipment for the sports you love.
-          </p>
+          <p className="mb-6 max-w-xl"></p>
           <Link
             href="/shop"
             className="mx-auto block w-fit rounded bg-blaze-dark px-6 py-3 font-semibold text-on-accent hover:brightness-110"
@@ -51,7 +49,10 @@ export default function Home() {
       <section>
         <div className="mb-4 flex items-baseline justify-between">
           <h2 className="text-xl font-bold sm:text-2xl">New arrivals</h2>
-          <Link href="/shop" className="text-sm text-blaze-dark hover:underline">
+          <Link
+            href="/shop"
+            className="text-sm text-blaze-dark hover:underline"
+          >
             See all
           </Link>
         </div>

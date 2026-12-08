@@ -8,6 +8,7 @@
 // size and add it to the cart. The Remove button sends a DELETE request to
 // take the product off the wishlist, and the page shows loading and error
 // messages so the user knows what's happening.
+// The layout uses the shared Stadium Night colour tokens from globals.css.
 "use client";
 
 import { useEffect, useState } from "react";
@@ -84,29 +85,44 @@ export default function WishlistPage() {
   }
 
   if (loading) {
-    return <p className="p-6 text-gray-600">Loading your wishlist...</p>;
+    return <p className="p-6 text-muted">Loading your wishlist...</p>;
   }
 
   return (
-    <main className="mx-auto max-w-5xl p-4 sm:p-6">
+    <main className="mx-auto w-full max-w-5xl flex-1 p-4 sm:p-6">
       <h1 className="mb-6 text-2xl font-bold sm:text-3xl">Your wishlist</h1>
 
-      {error && <p className="mb-4 text-red-600">{error}</p>}
+      {error && (
+        <div
+          role="alert"
+          className="mb-4 rounded-lg border border-foul/40 bg-foul/10 p-3 text-sm font-medium text-foul"
+        >
+          {error}
+        </div>
+      )}
 
       {items.length === 0 ? (
-        <p className="text-gray-600">Your wishlist is empty.</p>
+        <div className="rounded-xl border border-line bg-surface p-10 text-center">
+          <p className="font-medium text-ink">Your wishlist is empty.</p>
+          <Link
+            href="/shop"
+            className="mt-4 inline-block rounded-lg bg-blaze-dark px-5 py-2.5 text-sm font-semibold text-on-accent hover:bg-blaze"
+          >
+            Browse the shop
+          </Link>
+        </div>
       ) : (
         // grid of saved products, 1 column on phones and more on bigger screens
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item) => (
             <li
               key={item.id}
-              className="flex flex-col overflow-hidden rounded-lg border border-gray-200"
+              className="flex flex-col overflow-hidden rounded-lg border border-line bg-surface transition hover:shadow-md"
             >
               {/* product image, links to the product page */}
               <Link
                 href={`/products/${item.product_id}`}
-                className="block h-48 bg-gray-100"
+                className="block h-48 bg-chalk"
               >
                 {item.products?.image_url && (
                   <img
@@ -120,22 +136,24 @@ export default function WishlistPage() {
               {/* brand, name, price, and remove button */}
               <div className="flex flex-1 flex-col gap-1 p-4">
                 {item.products?.brand && (
-                  <p className="text-sm uppercase text-gray-500">
+                  <p className="text-xs uppercase tracking-wide text-muted">
                     {item.products.brand}
                   </p>
                 )}
                 <Link
                   href={`/products/${item.product_id}`}
-                  className="font-semibold hover:underline"
+                  className="font-semibold text-ink hover:text-blaze-dark"
                 >
                   {item.products?.name ?? "Product"}
                 </Link>
-                <p>${Number(item.products?.price ?? 0).toFixed(2)}</p>
+                <p className="text-lg font-bold text-ink">
+                  ${Number(item.products?.price ?? 0).toFixed(2)}
+                </p>
                 <button
                   type="button"
                   onClick={() => removeItem(item)}
                   disabled={busyId === item.id}
-                  className="mt-auto self-start pt-2 text-sm text-red-600 hover:underline disabled:opacity-40"
+                  className="mt-auto self-start pt-2 text-sm font-medium text-foul hover:underline disabled:opacity-40"
                 >
                   Remove
                 </button>

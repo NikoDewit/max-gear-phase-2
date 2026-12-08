@@ -1,4 +1,3 @@
-
 /*
  * Name: Niko Dewit
  * Date: 2026-12-04
@@ -130,14 +129,11 @@ export default function ProfilePage() {
   const displayName = fullName.trim() || "MaxGear Member";
   const avatarLetter = displayName.charAt(0).toUpperCase();
 
-  const memberSince = new Date(profile.created_at).toLocaleDateString(
-    "en-CA",
-    {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    },
-  );
+  const memberSince = new Date(profile.created_at).toLocaleDateString("en-CA", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
 
   const isAdmin = profile.role === "admin";
 
@@ -174,13 +170,11 @@ export default function ProfilePage() {
               Welcome back
             </p>
 
-            <h2 className="mt-1 break-words text-2xl font-bold text-ink">
+            <h2 className="mt-1 wrap-break-word text-2xl font-bold text-ink">
               {displayName}
             </h2>
 
-            <p className="mt-1 break-all text-sm text-muted">
-              {profile.email}
-            </p>
+            <p className="mt-1 break-all text-sm text-muted">{profile.email}</p>
 
             <div className="mt-3 flex flex-wrap gap-2">
               <span className="rounded-full bg-blaze-dark/10 px-3 py-1 text-xs font-semibold capitalize text-blaze-dark">
@@ -198,18 +192,14 @@ export default function ProfilePage() {
             <p className="text-xs font-semibold uppercase tracking-wider text-muted">
               Member since
             </p>
-            <p className="mt-1 font-semibold text-ink">
-              {memberSince}
-            </p>
+            <p className="mt-1 font-semibold text-ink">{memberSince}</p>
           </div>
         </div>
       </section>
 
       {/* Account shortcuts */}
       <section className="mb-8">
-        <h2 className="mb-4 text-xl font-bold text-ink">
-          Quick Access
-        </h2>
+        <h2 className="mb-4 text-xl font-bold text-ink">Quick Access</h2>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {/* Customer-only wishlist and shopping cart shortcuts */}
@@ -230,9 +220,7 @@ export default function ProfilePage() {
                   </span>
                 </div>
 
-                <h3 className="mt-4 font-bold text-ink">
-                  My Wishlist
-                </h3>
+                <h3 className="mt-4 font-bold text-ink">My Wishlist</h3>
 
                 <p className="mt-1 text-sm text-muted">
                   View the products you have saved for later.
@@ -254,9 +242,7 @@ export default function ProfilePage() {
                   </span>
                 </div>
 
-                <h3 className="mt-4 font-bold text-ink">
-                  Shopping Cart
-                </h3>
+                <h3 className="mt-4 font-bold text-ink">Shopping Cart</h3>
 
                 <p className="mt-1 text-sm text-muted">
                   Review the products you are planning to purchase.
@@ -281,9 +267,7 @@ export default function ProfilePage() {
                 </span>
               </div>
 
-              <h3 className="mt-4 font-bold text-ink">
-                Product Management
-              </h3>
+              <h3 className="mt-4 font-bold text-ink">Product Management</h3>
 
               <p className="mt-1 text-sm text-muted">
                 Manage products, update prices, and maintain store inventory.
@@ -300,9 +284,7 @@ export default function ProfilePage() {
       {/* Personal information */}
       <section className="rounded-xl border border-line bg-surface p-6 sm:p-8">
         <div className="mb-6">
-          <h2 className="text-xl font-bold text-ink">
-            Personal Information
-          </h2>
+          <h2 className="text-xl font-bold text-ink">Personal Information</h2>
 
           <p className="mt-1 text-sm text-muted">
             Update your profile details below.

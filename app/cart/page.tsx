@@ -8,6 +8,7 @@
 // sends a DELETE request to take the item out. It adds up price times quantity
 // for every item to show the cart total, and shows loading and error messages
 // so the user knows what's happening.
+// The layout uses the shared Stadium Night colour tokens from globals.css.
 "use client";
 
 import { useEffect, useState } from "react";
@@ -118,17 +119,32 @@ export default function CartPage() {
   );
 
   if (loading) {
-    return <p className="p-6 text-gray-600">Loading your cart...</p>;
+    return <p className="p-6 text-muted">Loading your cart...</p>;
   }
 
   return (
-    <main className="mx-auto max-w-4xl p-4 sm:p-6">
+    <main className="mx-auto w-full max-w-4xl flex-1 p-4 sm:p-6">
       <h1 className="mb-6 text-2xl font-bold sm:text-3xl">Your cart</h1>
 
-      {error && <p className="mb-4 text-red-600">{error}</p>}
+      {error && (
+        <div
+          role="alert"
+          className="mb-4 rounded-lg border border-foul/40 bg-foul/10 p-3 text-sm font-medium text-foul"
+        >
+          {error}
+        </div>
+      )}
 
       {items.length === 0 ? (
-        <p className="text-gray-600">Your cart is empty.</p>
+        <div className="rounded-xl border border-line bg-surface p-10 text-center">
+          <p className="font-medium text-ink">Your cart is empty.</p>
+          <Link
+            href="/shop"
+            className="mt-4 inline-block rounded-lg bg-blaze-dark px-5 py-2.5 text-sm font-semibold text-on-accent hover:bg-blaze"
+          >
+            Browse the shop
+          </Link>
+        </div>
       ) : (
         <>
           {/* list of cart items */}
@@ -136,10 +152,10 @@ export default function CartPage() {
             {items.map((item) => (
               <li
                 key={item.id}
-                className="flex flex-col gap-4 rounded-lg border border-gray-200 p-4 sm:flex-row sm:items-center"
+                className="flex flex-col gap-4 rounded-xl border border-line bg-surface p-4 sm:flex-row sm:items-center"
               >
                 {/* product image */}
-                <div className="h-24 w-24 shrink-0 overflow-hidden rounded bg-gray-100">
+                <div className="h-24 w-24 shrink-0 overflow-hidden rounded-lg bg-chalk">
                   {item.products?.image_url && (
                     <img
                       src={item.products.image_url}
@@ -153,12 +169,12 @@ export default function CartPage() {
                 <div className="flex-1">
                   <Link
                     href={`/products/${item.product_id}`}
-                    className="font-semibold hover:underline"
+                    className="font-semibold text-ink hover:text-blaze-dark"
                   >
                     {item.products?.name ?? "Product"}
                   </Link>
-                  <p className="text-sm text-gray-500">Size: {item.size}</p>
-                  <p className="text-sm">
+                  <p className="text-sm text-muted">Size: {item.size}</p>
+                  <p className="text-sm font-semibold text-ink">
                     ${Number(item.products?.price ?? 0).toFixed(2)}
                   </p>
                 </div>
@@ -169,16 +185,18 @@ export default function CartPage() {
                     type="button"
                     onClick={() => changeQuantity(item, item.quantity - 1)}
                     disabled={busyId === item.id || item.quantity <= 1}
-                    className="h-8 w-8 rounded border border-gray-300 disabled:opacity-40"
+                    className="h-8 w-8 rounded border border-line bg-chalk text-ink hover:border-blaze disabled:opacity-40"
                   >
                     -
                   </button>
-                  <span className="w-6 text-center">{item.quantity}</span>
+                  <span className="w-6 text-center text-ink">
+                    {item.quantity}
+                  </span>
                   <button
                     type="button"
                     onClick={() => changeQuantity(item, item.quantity + 1)}
                     disabled={busyId === item.id}
-                    className="h-8 w-8 rounded border border-gray-300 disabled:opacity-40"
+                    className="h-8 w-8 rounded border border-line bg-chalk text-ink hover:border-blaze disabled:opacity-40"
                   >
                     +
                   </button>
@@ -189,7 +207,7 @@ export default function CartPage() {
                   type="button"
                   onClick={() => removeItem(item)}
                   disabled={busyId === item.id}
-                  className="text-sm text-red-600 hover:underline disabled:opacity-40"
+                  className="text-sm font-medium text-foul hover:underline disabled:opacity-40"
                 >
                   Remove
                 </button>
@@ -198,7 +216,7 @@ export default function CartPage() {
           </ul>
 
           {/* cart total */}
-          <div className="mt-6 flex justify-end text-xl font-semibold">
+          <div className="mt-6 flex justify-end rounded-xl border border-line bg-surface p-4 text-xl font-semibold text-ink">
             Total: ${total.toFixed(2)}
           </div>
         </>

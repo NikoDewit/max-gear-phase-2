@@ -9,6 +9,7 @@
 // sent to the login page. It shows a loading message while waiting and a
 // message after each action so the user knows if it worked. The page is
 // wrapped in Suspense because it reads the id from the URL at runtime.
+// The layout uses the shared Stadium Night colour tokens from globals.css.
 "use client";
 
 import { Suspense, useEffect, useState } from "react";
@@ -32,7 +33,7 @@ type Product = {
 // the page itself, wrapped in suspense since it reads the id from the url
 export default function ProductPage() {
   return (
-    <Suspense fallback={<p className="p-6 text-gray-600">Loading product...</p>}>
+    <Suspense fallback={<p className="p-6 text-muted">Loading product...</p>}>
       <ProductDetails />
     </Suspense>
   );
@@ -114,17 +115,26 @@ function ProductDetails() {
   }
 
   if (loading) {
-    return <p className="p-6 text-gray-600">Loading product...</p>;
+    return <p className="p-6 text-muted">Loading product...</p>;
   }
   if (error || !product) {
-    return <p className="p-6 text-red-600">{error || "Product not found."}</p>;
+    return (
+      <main className="mx-auto w-full max-w-5xl flex-1 p-4 sm:p-6">
+        <div
+          role="alert"
+          className="rounded-lg border border-foul/40 bg-foul/10 p-4 text-sm font-medium text-foul"
+        >
+          {error || "Product not found."}
+        </div>
+      </main>
+    );
   }
 
   return (
-    <main className="mx-auto max-w-5xl p-4 sm:p-6">
+    <main className="mx-auto w-full max-w-5xl flex-1 p-4 sm:p-6">
       <div className="grid gap-8 md:grid-cols-2">
         {/* product image */}
-        <div className="overflow-hidden rounded-lg bg-gray-100">
+        <div className="overflow-hidden rounded-xl border border-line bg-chalk">
           {product.image_url ? (
             <img
               src={product.image_url}
@@ -132,7 +142,7 @@ function ProductDetails() {
               className="h-full w-full object-cover"
             />
           ) : (
-            <div className="flex h-80 items-center justify-center text-gray-400">
+            <div className="flex h-80 items-center justify-center text-muted">
               No image
             </div>
           )}
@@ -142,27 +152,29 @@ function ProductDetails() {
         <div className="flex flex-col gap-4">
           <div>
             {product.brand && (
-              <p className="text-sm uppercase text-gray-500">{product.brand}</p>
+              <p className="text-sm uppercase tracking-wide text-muted">
+                {product.brand}
+              </p>
             )}
             <h1 className="text-2xl font-bold sm:text-3xl">{product.name}</h1>
-            <p className="mt-2 text-xl font-semibold">
+            <p className="mt-2 text-xl font-bold text-ink">
               ${Number(product.price).toFixed(2)}
             </p>
           </div>
 
           {product.description && (
-            <p className="text-gray-700">{product.description}</p>
+            <p className="text-ink">{product.description}</p>
           )}
 
           {product.release_date && (
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-muted">
               Released: {product.release_date}
             </p>
           )}
 
           {/* size picker, sizes with no stock can't be picked */}
           <div>
-            <p className="mb-2 font-medium">Size</p>
+            <p className="mb-2 font-medium text-ink">Size</p>
             <div className="flex flex-wrap gap-2">
               {product.product_sizes.map((s) => (
                 <button
@@ -172,8 +184,8 @@ function ProductDetails() {
                   onClick={() => setSize(s.size)}
                   className={`rounded border px-4 py-2 text-sm ${
                     size === s.size
-                      ? "border-black bg-black text-white"
-                      : "border-gray-300 hover:border-black"
+                      ? "border-blaze-dark bg-blaze-dark text-on-accent"
+                      : "border-line bg-surface text-ink hover:border-blaze"
                   } disabled:cursor-not-allowed disabled:opacity-40`}
                 >
                   {s.size}
@@ -189,7 +201,7 @@ function ProductDetails() {
               type="button"
               onClick={addToCart}
               disabled={busy}
-              className="rounded bg-black px-6 py-3 text-white hover:bg-gray-800 disabled:opacity-50"
+              className="rounded-lg bg-blaze-dark px-6 py-3 font-semibold text-on-accent transition hover:bg-blaze disabled:opacity-50"
             >
               Add to cart
             </button>
@@ -197,13 +209,17 @@ function ProductDetails() {
               type="button"
               onClick={addToWishlist}
               disabled={busy}
-              className="rounded border border-black px-6 py-3 hover:bg-gray-100 disabled:opacity-50"
+              className="rounded-lg border border-line bg-surface px-6 py-3 font-semibold text-ink transition hover:border-blaze hover:text-blaze-dark disabled:opacity-50"
             >
               Add to wishlist
             </button>
           </div>
 
-          {message && <p className="text-sm text-gray-700">{message}</p>}
+          {message && (
+            <p role="status" className="text-sm font-medium text-ink">
+              {message}
+            </p>
+          )}
         </div>
       </div>
     </main>
