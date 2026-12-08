@@ -8,6 +8,7 @@
  * It trims the text, turns numbers such as prices and page numbers from text into real numbers,
  * fills in defaults for sort, page and limit, and checks that the minimum price is not above the maximum price.
  * It gives back either clean, typed values the API route can trust, or a readable error message.
+ * It also has the shape of one product row, used to check what Supabase sends back.
  */
 import { z } from "zod";
 
@@ -70,3 +71,19 @@ export const productQuerySchema = z
   );
 
 export type ProductQuery = z.infer<typeof productQuerySchema>;
+
+// Product rows from Supabase
+
+// one product as the API sends it; coerce makes sure price is always a number
+export const productSummarySchema = z.object({
+  id: z.number(),
+  name: z.string(),
+  price: z.coerce.number(),
+  brand: z.string().nullable(),
+  sport: z.string().nullable(),
+  category: z.string().nullable(),
+  image_url: z.string().nullable(),
+  release_date: z.string().nullable(),
+});
+
+export const productListSchema = z.array(productSummarySchema);
