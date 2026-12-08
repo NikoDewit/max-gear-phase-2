@@ -1,3 +1,4 @@
+
 /*
  * Name: Douglas Dickens
  * Date: 2026-12-07
@@ -19,13 +20,14 @@ export const SORT_OPTIONS = [
 
 // Types
 
-// A sport: the name stored in the database plus its slug for the URL
+// A sport: the name stored in the database, its URL slug, and its image URL
 export type Sport = {
   name: string;
   slug: string;
+  imageUrl: string | null;
 };
 
-// The sport and category lists built from the products table
+// The sport and category lists built from the database
 export type CatalogOptions = {
   sports: Sport[];
   categories: string[];

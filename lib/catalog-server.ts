@@ -1,3 +1,4 @@
+
 /*
  * Name: Douglas Dickens
  * Date: 2026-12-07
@@ -27,12 +28,15 @@ function toSlug(name: string) {
 // one of each value (ignoring case), sorted A to Z
 function uniqueSorted(values: (string | null)[]) {
   const byLowerCase = new Map<string, string>();
+
   for (const value of values) {
     const clean = value?.trim();
+
     if (clean && !byLowerCase.has(clean.toLowerCase())) {
       byLowerCase.set(clean.toLowerCase(), clean);
     }
   }
+
   return [...byLowerCase.values()].sort((a, b) => a.localeCompare(b));
 }
 
@@ -46,7 +50,7 @@ export const getCatalogOptions = cache(
 
     const supabase = await createClient();
 
-    // only the columns we need
+    // Get sports and categories from products
     const { data: allRows, error } = await supabase
       .from("products")
       .select("sport, category");
@@ -56,17 +60,39 @@ export const getCatalogOptions = cache(
       return { sports: [], categories: [] };
     }
 
-    // sports that have products
-    const sports: Sport[] = uniqueSorted(allRows.map((row) => row.sport)).map(
-      (name) => ({ name, slug: toSlug(name) }),
-    );
+    // Get the sport images from the sports table
+    const { data: sportImages } = await supabase
+      .from("sports")
+      .select("name, image_url");
 
-    // categories, limited to one sport if given
+    // Match images to sports, ignoring capitalization and extra spaces
+    const imageMap = new Map<string, string>();
+
+    for (const row of sportImages ?? []) {
+      const key = row.name?.trim().toLowerCase();
+
+      if (key && row.image_url) {
+        imageMap.set(key, row.image_url);
+      }
+    }
+
+    // Sports that have products
+    const sports: Sport[] = uniqueSorted(
+      allRows.map((row) => row.sport),
+    ).map((name) => ({
+      name,
+      slug: toSlug(name),
+      imageUrl: imageMap.get(name.toLowerCase()) ?? null,
+    }));
+
+    // Categories, limited to one sport if given
     const rows = sportName
       ? allRows.filter(
-          (row) => row.sport?.trim().toLowerCase() === sportName.toLowerCase(),
+          (row) =>
+            row.sport?.trim().toLowerCase() === sportName.toLowerCase(),
         )
       : allRows;
+
     const categories = uniqueSorted(rows.map((row) => row.category));
 
     return { sports, categories };
@@ -77,5 +103,6 @@ export const getCatalogOptions = cache(
 
 export async function findSportBySlug(slug: string) {
   const { sports } = await getCatalogOptions();
+
   return sports.find((sport) => sport.slug === slug.toLowerCase());
 }

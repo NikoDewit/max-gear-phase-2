@@ -1,3 +1,4 @@
+
 /*
  * Name: Douglas Dickens
  * Date: 2026-12-07
@@ -25,7 +26,11 @@ export default function Home() {
           <h1 className="mb-4 text-3xl font-extrabold sm:text-5xl">
             Play harder with MaxGear
           </h1>
-          <p className="mb-6 max-w-xl"></p>
+
+          <p className="mb-6 max-w-xl text-white/80">
+            Skates, cleats, jerseys and equipment for the sports you love.
+          </p>
+
           <Link
             href="/shop"
             className="mx-auto block w-fit rounded bg-blaze-dark px-6 py-3 font-semibold text-on-accent hover:brightness-110"
@@ -49,6 +54,7 @@ export default function Home() {
       <section>
         <div className="mb-4 flex items-baseline justify-between">
           <h2 className="text-xl font-bold sm:text-2xl">New arrivals</h2>
+
           <Link
             href="/shop"
             className="text-sm text-blaze-dark hover:underline"
@@ -56,6 +62,7 @@ export default function Home() {
             See all
           </Link>
         </div>
+
         <NewArrivals />
       </section>
     </main>
@@ -71,7 +78,10 @@ async function CategoryLinks() {
 
   return (
     <div>
-      <h2 className="mb-3 text-center text-lg font-bold">Shop by category</h2>
+      <h2 className="mb-3 text-center text-lg font-bold">
+        Shop by category
+      </h2>
+
       <div className="grid grid-cols-2 gap-3">
         {categories.map((category) => (
           <Link
@@ -96,15 +106,36 @@ async function SportTiles() {
 
   return (
     <section className="mb-10">
-      <h2 className="mb-4 text-xl font-bold sm:text-2xl">Shop by sport</h2>
+      <h2 className="mb-4 text-xl font-bold sm:text-2xl">
+        Shop by sport
+      </h2>
+
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {sports.map((sport) => (
           <Link
             key={sport.slug}
             href={`/sports/${sport.slug}`}
-            className="rounded-lg border border-line bg-surface p-5 text-center font-semibold transition hover:border-blaze-dark hover:text-blaze-dark"
+            className="group relative flex h-40 items-end overflow-hidden rounded-lg border border-line bg-surface transition hover:border-blaze-dark sm:h-48"
           >
-            {sport.name}
+            {/* Sport image */}
+            {sport.imageUrl && (
+              <div
+                role="img"
+                aria-label={`${sport.name} equipment`}
+                className="absolute inset-0 bg-cover bg-center transition duration-300 group-hover:scale-105"
+                style={{
+                  backgroundImage: `url("${sport.imageUrl}")`,
+                }}
+              />
+            )}
+
+            {/* Dark overlay for readable sport name */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
+
+            {/* Sport name */}
+            <span className="relative z-10 w-full px-2 py-3 text-center font-bold text-white transition group-hover:text-blaze">
+              {sport.name}
+            </span>
           </Link>
         ))}
       </div>
