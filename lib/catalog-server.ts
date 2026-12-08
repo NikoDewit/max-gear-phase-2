@@ -1,4 +1,6 @@
 /*
+ * Name: Douglas Dickens
+ * Date: 2026-12-07
  * Gets the sports and categories from the products table, so new ones show up on their own.
  *
  * getCatalogOptions returns { sports, categories } sorted A to Z with duplicates removed,

@@ -1,7 +1,9 @@
 /*
- * Shared values and types for browsing the MaxGear catalogue 
+ * Name: Douglas Dickens
+ * Date: 2026-12-07
+ * Shared values and types for browsing the MaxGear catalogue
  * that are safe to use in both server and browser code. It takes no inputs of its own but other files import from it.
- * 
+ *
  * It holds the sort choices the API understands, with the label each one shows in the Sort dropdown,
  * and the TypeScript types for products and for the sport and category lists. The lists
  * themselves come from the database in lib/catalog-server.ts
