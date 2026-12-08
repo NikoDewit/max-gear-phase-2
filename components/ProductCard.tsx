@@ -1,3 +1,4 @@
+
 /*
  * Name: Douglas Dickens
  * Date: 2026-12-07
@@ -16,6 +17,11 @@ type ProductCardProps = {
 };
 
 export default function ProductCard({ product }: ProductCardProps) {
+  // Add a version parameter to request the latest image instead of a cached copy
+  const imageUrl = product.image_url
+    ? `${product.image_url}${product.image_url.includes("?") ? "&" : "?"}v=2`
+    : null;
+
   return (
     <Link
       href={`/products/${product.id}`}
@@ -23,11 +29,11 @@ export default function ProductCard({ product }: ProductCardProps) {
     >
       {/* Image */}
       <div className="aspect-square bg-chalk">
-        {product.image_url ? (
+        {imageUrl ? (
           <img
-            src={product.image_url}
+            src={imageUrl}
             alt={product.name}
-            className="h-full w-full object-cover transition group-hover:scale-105"
+            className="h-full w-full object-contain transition group-hover:scale-105"
           />
         ) : (
           <div className="flex h-full items-center justify-center text-sm text-muted">
@@ -43,14 +49,17 @@ export default function ProductCard({ product }: ProductCardProps) {
             {product.brand}
           </p>
         )}
+
         <h3 className="font-semibold leading-snug group-hover:text-blaze-dark">
           {product.name}
         </h3>
+
         {(product.sport || product.category) && (
           <p className="text-xs text-muted">
             {[product.sport, product.category].filter(Boolean).join(" · ")}
           </p>
         )}
+
         <p className="mt-auto pt-2 text-lg font-bold">
           ${product.price.toFixed(2)}
         </p>
