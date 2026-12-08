@@ -8,6 +8,7 @@
  */
 import "server-only";
 import { cache } from "react";
+import { io } from "next/cache";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import type { CatalogOptions, Sport } from "@/lib/catalog";
@@ -40,6 +41,9 @@ function uniqueSorted(values: (string | null)[]) {
 // cache() shares one query per page load
 export const getCatalogOptions = cache(
   async (sportName?: string): Promise<CatalogOptions> => {
+    // run only on a real request, never while Next.js prerenders the page
+    await io();
+
     const supabase = await createClient();
 
     // only the columns we need
