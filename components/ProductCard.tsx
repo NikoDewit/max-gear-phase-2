@@ -19,7 +19,7 @@ export default function ProductCard({ product }: ProductCardProps) {
   return (
     <Link
       href={`/products/${product.id}`}
-      className="group flex flex-col overflow-hidden rounded-lg border border-line bg-white transition hover:shadow-md"
+      className="group flex flex-col overflow-hidden rounded-lg border border-line bg-surface transition hover:shadow-md"
     >
       {/* Image */}
       <div className="aspect-square bg-chalk">
