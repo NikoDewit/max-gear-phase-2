@@ -102,4 +102,4 @@ update public.profiles set role = 'admin' where email = 'your-email@example.com'
 
 ## AI Usage
 
-AI was used to help us learn certain concepts. It was also used to help debug certain things such as regular users being able to see admin dashboard, and vercel deployment not workiing due to environment variables. AI was used to generate the images for the different sport selections on the home page. The generation of this README was done largely by AI.
+AI was used to help us learn certain concepts and helped create the header comments. It was also used to help debug certain things such as regular users being able to see admin dashboard, and vercel deployment not workiing due to environment variables. AI was used to generate the images for the different sport selections on the home page. The generation of this README was done largely by AI.
