@@ -1,1 +1,71 @@
+/*
+ * Name: Douglas Dickens
+ * Date: 2026-12-07
+ *
+ * Global styles for MaxGear: loads Tailwind and defines the "Stadium Night" colour scheme.
+ * Each colour is a Tailwind token, so classes like bg-pitch, text-muted and border-line work anywhere.
+ *
+ * Dark mode reuses the same token names with night-game values, so components switch on their own
+ * when the visitor's device is set to dark mode. Every text colour passes the WCAG AA contrast check.
+ */
 @import "tailwindcss";
+
+/* Stadium Night colour tokens (light mode) */
+@theme {
+  /* Pitch — deep stadium-night navy: header, hero banner, active buttons (white text) */
+  --color-pitch: #0b1f3a;
+  --color-pitch-light: #1e3a64; /* hover state for navy surfaces */
+
+  /* Blaze — basketball orange: the energy colour */
+  --color-blaze: #e85d04;      /* decorative accents, like "Gear" in the logo */
+  --color-blaze-dark: #c2410c; /* buttons and links */
+
+  /* Trophy — scoreboard gold: sale badges, highlights */
+  --color-trophy: #ffc832;
+
+  /* Turf — field green: success, "in stock" */
+  --color-turf: #15803d;
+
+  /* Foul — penalty red: errors, "out of stock" */
+  --color-foul: #b91c1c;
+
+  /* Neutrals — chalk lines and the court floor */
+  --color-chalk: #f5f7fa; /* page background */
+  --color-line: #dde3ea;  /* borders, dividers, loading placeholders */
+  --color-muted: #5b6b82; /* secondary text */
+
+  /* Surfaces and text that flip in dark mode */
+  --color-surface: #ffffff;   /* cards, inputs and buttons that sit on the page */
+  --color-ink: #0b1f3a;       /* main text */
+  --color-on-accent: #ffffff; /* text on orange buttons */
+}
+
+/* Dark mode: same names, night-game values */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-pitch: #1e3a64;
+    --color-pitch-light: #2a4a7a;
+    --color-blaze: #fb8a3c;
+    --color-blaze-dark: #fb8a3c;
+    --color-turf: #4ade80;
+    --color-foul: #f87171;
+    --color-chalk: #07111f;
+    --color-line: #24344d;
+    --color-muted: #9aa8bc;
+    --color-surface: #0f1d33;
+    --color-ink: #e8edf4;
+    --color-on-accent: #07111f;
+  }
+}
+
+/* Base page colours */
+@layer base {
+  :root {
+    color-scheme: light dark; /* native inputs and scrollbars follow the mode too */
+  }
+
+  body {
+    background-color: var(--color-chalk);
+    color: var(--color-ink);
+  }
+}
