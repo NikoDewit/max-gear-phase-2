@@ -27,9 +27,6 @@ export default function Home() {
             Play harder with MaxGear
           </h1>
 
-          <p className="mb-6 max-w-xl text-white/80">
-            Skates, cleats, jerseys and equipment for the sports you love.
-          </p>
 
           <Link
             href="/shop"
