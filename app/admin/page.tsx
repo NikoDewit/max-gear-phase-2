@@ -1,4 +1,3 @@
-
 /*
  * Name: Daniel Carpintero
  * Date: 2026-12-07
@@ -317,15 +316,15 @@ export default function AdminPage() {
       {/* Dashboard heading and account actions */}
       <header className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wider text-zinc-500">
+          <p className="text-sm font-semibold uppercase tracking-wider text-muted">
             MaxGear Administration
           </p>
 
-          <h1 className="mt-1 text-3xl font-bold text-zinc-900">
+          <h1 className="mt-1 text-3xl font-bold text-ink">
             Product Management
           </h1>
 
-          <p className="mt-2 text-sm text-zinc-600">
+          <p className="mt-2 text-sm text-muted">
             Create products and review your store inventory.
           </p>
         </div>
@@ -335,7 +334,7 @@ export default function AdminPage() {
             type="button"
             onClick={loadProducts}
             disabled={loading}
-            className="rounded border border-zinc-300 px-4 py-2 text-sm font-medium hover:bg-zinc-100 disabled:opacity-50"
+            className="rounded border border-line px-4 py-2 text-sm font-medium hover:bg-pitch-light hover:text-white disabled:opacity-50"
           >
             {loading ? "Refreshing..." : "Refresh"}
           </button>
@@ -347,13 +346,13 @@ export default function AdminPage() {
       {/* Add or edit product form */}
       <section
         id="product-form"
-        className="mb-10 scroll-mt-6 rounded-lg border border-zinc-200 bg-white p-6"
+        className="mb-10 scroll-mt-6 rounded-lg border border-line bg-surface p-6"
       >
-        <h2 className="mb-2 text-xl font-semibold text-zinc-900">
+        <h2 className="mb-2 text-xl font-semibold text-ink">
           {editingProductId === null ? "Add New Product" : "Edit Product"}
         </h2>
 
-        <p className="mb-6 text-sm text-zinc-600">
+        <p className="mb-6 text-sm text-muted">
           {editingProductId === null
             ? "Enter the product information and its available sizes and stock."
             : "Update the product information, available sizes, and stock."}
@@ -365,7 +364,7 @@ export default function AdminPage() {
             <div>
               <label
                 htmlFor="product-name"
-                className="mb-1 block text-sm font-medium text-zinc-700"
+                className="mb-1 block text-sm font-medium text-ink"
               >
                 Product Name *
               </label>
@@ -379,7 +378,7 @@ export default function AdminPage() {
                 onChange={(event) =>
                   handleInputChange("name", event.target.value)
                 }
-                className="w-full rounded-md border border-zinc-300 px-3 py-2 text-sm"
+                className="w-full rounded-md border border-line bg-chalk px-3 py-2 text-sm text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-blaze"
                 placeholder="Enter product name"
               />
             </div>
@@ -387,7 +386,7 @@ export default function AdminPage() {
             <div>
               <label
                 htmlFor="product-price"
-                className="mb-1 block text-sm font-medium text-zinc-700"
+                className="mb-1 block text-sm font-medium text-ink"
               >
                 Price *
               </label>
@@ -402,7 +401,7 @@ export default function AdminPage() {
                 onChange={(event) =>
                   handleInputChange("price", event.target.value)
                 }
-                className="w-full rounded-md border border-zinc-300 px-3 py-2 text-sm"
+                className="w-full rounded-md border border-line bg-chalk px-3 py-2 text-sm text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-blaze"
                 placeholder="499.99"
               />
             </div>
@@ -410,7 +409,7 @@ export default function AdminPage() {
             <div>
               <label
                 htmlFor="product-brand"
-                className="mb-1 block text-sm font-medium text-zinc-700"
+                className="mb-1 block text-sm font-medium text-ink"
               >
                 Brand
               </label>
@@ -423,7 +422,7 @@ export default function AdminPage() {
                 onChange={(event) =>
                   handleInputChange("brand", event.target.value)
                 }
-                className="w-full rounded-md border border-zinc-300 px-3 py-2 text-sm"
+                className="w-full rounded-md border border-line bg-chalk px-3 py-2 text-sm text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-blaze"
                 placeholder="Enter brand"
               />
             </div>
@@ -431,7 +430,7 @@ export default function AdminPage() {
             <div>
               <label
                 htmlFor="product-sport"
-                className="mb-1 block text-sm font-medium text-zinc-700"
+                className="mb-1 block text-sm font-medium text-ink"
               >
                 Sport
               </label>
@@ -444,7 +443,7 @@ export default function AdminPage() {
                 onChange={(event) =>
                   handleInputChange("sport", event.target.value)
                 }
-                className="w-full rounded-md border border-zinc-300 px-3 py-2 text-sm"
+                className="w-full rounded-md border border-line bg-chalk px-3 py-2 text-sm text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-blaze"
                 placeholder="e.g. Skiing"
               />
             </div>
@@ -452,7 +451,7 @@ export default function AdminPage() {
             <div>
               <label
                 htmlFor="product-category"
-                className="mb-1 block text-sm font-medium text-zinc-700"
+                className="mb-1 block text-sm font-medium text-ink"
               >
                 Category
               </label>
@@ -465,7 +464,7 @@ export default function AdminPage() {
                 onChange={(event) =>
                   handleInputChange("category", event.target.value)
                 }
-                className="w-full rounded-md border border-zinc-300 px-3 py-2 text-sm"
+                className="w-full rounded-md border border-line bg-chalk px-3 py-2 text-sm text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-blaze"
                 placeholder="e.g. Skis"
               />
             </div>
@@ -473,7 +472,7 @@ export default function AdminPage() {
             <div>
               <label
                 htmlFor="product-release-date"
-                className="mb-1 block text-sm font-medium text-zinc-700"
+                className="mb-1 block text-sm font-medium text-ink"
               >
                 Release Date
               </label>
@@ -485,14 +484,14 @@ export default function AdminPage() {
                 onChange={(event) =>
                   handleInputChange("release_date", event.target.value)
                 }
-                className="w-full rounded-md border border-zinc-300 px-3 py-2 text-sm"
+                className="w-full rounded-md border border-line bg-chalk px-3 py-2 text-sm text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-blaze"
               />
             </div>
 
             <div className="sm:col-span-2">
               <label
                 htmlFor="product-image"
-                className="mb-1 block text-sm font-medium text-zinc-700"
+                className="mb-1 block text-sm font-medium text-ink"
               >
                 Image URL
               </label>
@@ -504,7 +503,7 @@ export default function AdminPage() {
                 onChange={(event) =>
                   handleInputChange("image_url", event.target.value)
                 }
-                className="w-full rounded-md border border-zinc-300 px-3 py-2 text-sm"
+                className="w-full rounded-md border border-line bg-chalk px-3 py-2 text-sm text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-blaze"
                 placeholder="https://example.com/product-image.jpg"
               />
             </div>
@@ -512,7 +511,7 @@ export default function AdminPage() {
             <div className="sm:col-span-2">
               <label
                 htmlFor="product-description"
-                className="mb-1 block text-sm font-medium text-zinc-700"
+                className="mb-1 block text-sm font-medium text-ink"
               >
                 Description
               </label>
@@ -525,7 +524,7 @@ export default function AdminPage() {
                 onChange={(event) =>
                   handleInputChange("description", event.target.value)
                 }
-                className="w-full rounded-md border border-zinc-300 px-3 py-2 text-sm"
+                className="w-full rounded-md border border-line bg-chalk px-3 py-2 text-sm text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-blaze"
                 placeholder="Describe the product..."
               />
             </div>
@@ -535,11 +534,11 @@ export default function AdminPage() {
           <div>
             <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h3 className="font-semibold text-zinc-900">
+                <h3 className="font-semibold text-ink">
                   Sizes and Inventory *
                 </h3>
 
-                <p className="text-sm text-zinc-500">
+                <p className="text-sm text-muted">
                   Add each available size and its stock quantity.
                 </p>
               </div>
@@ -547,7 +546,7 @@ export default function AdminPage() {
               <button
                 type="button"
                 onClick={addSize}
-                className="rounded border border-zinc-300 px-3 py-2 text-sm font-medium hover:bg-zinc-100"
+                className="rounded border border-line px-3 py-2 text-sm font-medium hover:bg-pitch-light hover:text-white"
               >
                 + Add Size
               </button>
@@ -557,12 +556,12 @@ export default function AdminPage() {
               {formValues.sizes.map((item, index) => (
                 <div
                   key={index}
-                  className="flex flex-col gap-3 rounded-md border border-zinc-200 p-3 sm:flex-row"
+                  className="flex flex-col gap-3 rounded-md border border-line p-3 sm:flex-row"
                 >
                   <div className="flex-1">
                     <label
                       htmlFor={`size-${index}`}
-                      className="mb-1 block text-xs font-medium text-zinc-600"
+                      className="mb-1 block text-xs font-medium text-muted"
                     >
                       Size *
                     </label>
@@ -580,7 +579,7 @@ export default function AdminPage() {
                           event.target.value,
                         )
                       }
-                      className="w-full rounded-md border border-zinc-300 px-3 py-2 text-sm"
+                      className="w-full rounded-md border border-line bg-chalk px-3 py-2 text-sm text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-blaze"
                       placeholder="e.g. Large or 170 cm"
                     />
                   </div>
@@ -588,7 +587,7 @@ export default function AdminPage() {
                   <div className="sm:w-40">
                     <label
                       htmlFor={`stock-${index}`}
-                      className="mb-1 block text-xs font-medium text-zinc-600"
+                      className="mb-1 block text-xs font-medium text-muted"
                     >
                       Stock Quantity *
                     </label>
@@ -607,7 +606,7 @@ export default function AdminPage() {
                           event.target.value,
                         )
                       }
-                      className="w-full rounded-md border border-zinc-300 px-3 py-2 text-sm"
+                      className="w-full rounded-md border border-line bg-chalk px-3 py-2 text-sm text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-blaze"
                       placeholder="0"
                     />
                   </div>
@@ -617,7 +616,7 @@ export default function AdminPage() {
                       type="button"
                       onClick={() => removeSize(index)}
                       disabled={formValues.sizes.length === 1}
-                      className="rounded border border-red-200 px-3 py-2 text-sm text-red-700 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40"
+                      className="rounded border border-foul/40 px-3 py-2 text-sm text-foul hover:bg-foul/10 disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       Remove
                     </button>
@@ -631,7 +630,7 @@ export default function AdminPage() {
           {formError && (
             <div
               role="alert"
-              className="rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700"
+              className="rounded-md border border-foul/40 bg-foul/10 p-3 text-sm text-foul"
             >
               {formError}
             </div>
@@ -640,7 +639,7 @@ export default function AdminPage() {
           {formSuccess && (
             <div
               role="status"
-              className="rounded-md border border-green-200 bg-green-50 p-3 text-sm text-green-700"
+              className="rounded-md border border-turf/40 bg-turf/10 p-3 text-sm text-turf"
             >
               {formSuccess}
             </div>
@@ -651,7 +650,7 @@ export default function AdminPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-md bg-zinc-900 px-5 py-3 text-sm font-semibold text-white hover:bg-zinc-700 disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-md bg-blaze-dark px-5 py-3 text-sm font-semibold text-on-accent hover:bg-blaze disabled:cursor-not-allowed disabled:opacity-50"
             >
               {submitting
                 ? editingProductId === null ? "Creating Product..." : "Saving Changes..."
@@ -663,7 +662,7 @@ export default function AdminPage() {
                 type="button"
                 onClick={handleCancelEdit}
                 disabled={submitting}
-                className="rounded-md border border-zinc-300 px-5 py-3 text-sm font-semibold text-zinc-700 hover:bg-zinc-100 disabled:opacity-50"
+                className="rounded-md border border-line px-5 py-3 text-sm font-semibold text-ink hover:bg-pitch-light hover:text-white disabled:opacity-50"
               >
                 Cancel
               </button>
@@ -675,11 +674,11 @@ export default function AdminPage() {
       {/* Product catalogue and inventory */}
       <section>
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-xl font-semibold text-zinc-900">
+          <h2 className="text-xl font-semibold text-ink">
             Products
           </h2>
 
-          <span className="text-sm text-zinc-500">
+          <span className="text-sm text-muted">
             {products.length} products
           </span>
         </div>
@@ -688,7 +687,7 @@ export default function AdminPage() {
         {deleteError && (
           <div
             role="alert"
-            className="mb-4 rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700"
+            className="mb-4 rounded-md border border-foul/40 bg-foul/10 p-3 text-sm text-foul"
           >
             {deleteError}
           </div>
@@ -697,7 +696,7 @@ export default function AdminPage() {
         {deleteSuccess && (
           <div
             role="status"
-            className="mb-4 rounded-md border border-green-200 bg-green-50 p-3 text-sm text-green-700"
+            className="mb-4 rounded-md border border-turf/40 bg-turf/10 p-3 text-sm text-turf"
           >
             {deleteSuccess}
           </div>
@@ -705,20 +704,20 @@ export default function AdminPage() {
 
         {/* Loading state */}
         {loading && (
-          <p className="rounded-lg border border-zinc-200 p-8 text-center text-zinc-600">
+          <p className="rounded-lg border border-line p-8 text-center text-muted">
             Loading products...
           </p>
         )}
 
         {/* Error state */}
         {!loading && error && (
-          <div className="rounded-lg border border-red-200 bg-red-50 p-6">
-            <p className="text-sm text-red-700">{error}</p>
+          <div className="rounded-lg border border-foul/40 bg-foul/10 p-6">
+            <p className="text-sm text-foul">{error}</p>
 
             <button
               type="button"
               onClick={loadProducts}
-              className="mt-3 rounded bg-red-700 px-4 py-2 text-sm font-medium text-white hover:bg-red-800"
+              className="mt-3 rounded bg-foul px-4 py-2 text-sm font-medium text-white hover:opacity-90"
             >
               Try again
             </button>
@@ -727,12 +726,12 @@ export default function AdminPage() {
 
         {/* Empty state */}
         {!loading && !error && products.length === 0 && (
-          <div className="rounded-lg border border-zinc-200 p-10 text-center">
-            <h3 className="font-semibold text-zinc-900">
+          <div className="rounded-lg border border-line p-10 text-center">
+            <h3 className="font-semibold text-ink">
               No products found
             </h3>
 
-            <p className="mt-2 text-sm text-zinc-600">
+            <p className="mt-2 text-sm text-muted">
               Your product catalogue is currently empty.
             </p>
           </div>
@@ -740,82 +739,82 @@ export default function AdminPage() {
 
         {/* Product list */}
         {!loading && !error && products.length > 0 && (
-          <div className="overflow-hidden rounded-lg border border-zinc-200">
+          <div className="overflow-hidden rounded-lg border border-line">
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[850px] divide-y divide-zinc-200 text-left">
-                <thead className="bg-zinc-50">
+              <table className="w-full min-w-[850px] divide-y divide-line text-left">
+                <thead className="bg-pitch-light text-white">
                   <tr>
-                    <th className="px-5 py-3 text-xs font-semibold uppercase text-zinc-600">
+                    <th className="px-5 py-3 text-xs font-semibold uppercase text-white">
                       Product
                     </th>
 
-                    <th className="px-5 py-3 text-xs font-semibold uppercase text-zinc-600">
+                    <th className="px-5 py-3 text-xs font-semibold uppercase text-white">
                       Brand / Category
                     </th>
 
-                    <th className="px-5 py-3 text-xs font-semibold uppercase text-zinc-600">
+                    <th className="px-5 py-3 text-xs font-semibold uppercase text-white">
                       Price
                     </th>
 
-                    <th className="px-5 py-3 text-xs font-semibold uppercase text-zinc-600">
+                    <th className="px-5 py-3 text-xs font-semibold uppercase text-white">
                       Stock by Size
                     </th>
 
-                    <th className="px-5 py-3 text-xs font-semibold uppercase text-zinc-600">
+                    <th className="px-5 py-3 text-xs font-semibold uppercase text-white">
                       Total Stock
                     </th>
 
-                    <th className="px-5 py-3 text-xs font-semibold uppercase text-zinc-600">
+                    <th className="px-5 py-3 text-xs font-semibold uppercase text-white">
                       Actions
                     </th>
                   </tr>
                 </thead>
 
-                <tbody className="divide-y divide-zinc-200 bg-white">
+                <tbody className="divide-y divide-line bg-surface">
                   {products.map((product) => (
-                    <tr key={product.id} className="hover:bg-zinc-50">
+                    <tr key={product.id} className="hover:bg-chalk">
                       <td className="px-5 py-4">
-                        <p className="font-medium text-zinc-900">
+                        <p className="font-medium text-ink">
                           {product.name}
                         </p>
 
-                        <p className="mt-1 text-xs text-zinc-500">
+                        <p className="mt-1 text-xs text-muted">
                           ID: {product.id}
                         </p>
                       </td>
 
-                      <td className="px-5 py-4 text-sm text-zinc-600">
+                      <td className="px-5 py-4 text-sm text-muted">
                         <p>{product.brand ?? "No brand"}</p>
 
-                        <p className="mt-1 text-xs text-zinc-500">
+                        <p className="mt-1 text-xs text-muted">
                           {product.category ?? "No category"}
                         </p>
                       </td>
 
-                      <td className="px-5 py-4 text-sm font-medium text-zinc-900">
+                      <td className="px-5 py-4 text-sm font-medium text-ink">
                         ${Number(product.price).toFixed(2)}
                       </td>
 
-                      <td className="px-5 py-4 text-sm text-zinc-600">
+                      <td className="px-5 py-4 text-sm text-muted">
                         {product.product_sizes.length > 0 ? (
                           <div className="flex flex-wrap gap-2">
                             {product.product_sizes.map((item) => (
                               <span
                                 key={item.id}
-                                className="rounded bg-zinc-100 px-2 py-1 text-xs"
+                                className="rounded bg-pitch-light px-2 py-1 text-xs text-white"
                               >
                                 {item.size}: {item.stock}
                               </span>
                             ))}
                           </div>
                         ) : (
-                          <span className="text-zinc-400">
+                          <span className="text-muted">
                             No sizes
                           </span>
                         )}
                       </td>
 
-                      <td className="px-5 py-4 text-sm font-semibold text-zinc-900">
+                      <td className="px-5 py-4 text-sm font-semibold text-ink">
                         {getTotalStock(product.product_sizes)}
                       </td>
 
@@ -824,7 +823,7 @@ export default function AdminPage() {
                           <button
                             type="button"
                             onClick={() => handleEditProduct(product)}
-                            className="rounded border border-zinc-300 px-3 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-100"
+                            className="rounded border border-line px-3 py-2 text-sm font-medium text-ink hover:bg-pitch-light hover:text-white"
                           >
                             Edit
                           </button>
@@ -833,7 +832,7 @@ export default function AdminPage() {
                             type="button"
                             onClick={() => handleDeleteProduct(product)}
                             disabled={deletingProductId === product.id}
-                            className="rounded border border-red-200 px-3 py-2 text-sm font-medium text-red-700 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
+                            className="rounded border border-foul/40 px-3 py-2 text-sm font-medium text-foul hover:bg-foul/10 disabled:cursor-not-allowed disabled:opacity-50"
                           >
                             {deletingProductId === product.id
                               ? "Deleting..."
