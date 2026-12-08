@@ -1,3 +1,4 @@
+
 /*
  * Name: Douglas Dickens
  * Date: 2026-12-07
@@ -8,10 +9,11 @@
  * navigation bar above every page. It outputs the html and body tags with the header followed by
  * whichever page the user is viewing.
  */
+
+import { Suspense } from "react";
 import type { Metadata } from "next";
-import SiteHeader from "@/components/SiteHeader";
 import type { ReactNode } from "react";
-import { Geist, Geist_Mono } from "next/font/google";
+import SiteHeader from "@/components/SiteHeader";
 import "./globals.css";
 
 // Site-wide metadata
@@ -21,7 +23,6 @@ export const metadata: Metadata = {
 };
 
 // Root html/body wrapper, with the header above every page
-export default function RootLayout({ children }: LayoutProps<"/">) {
 export default function RootLayout({
   children,
 }: {
@@ -30,7 +31,9 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full antialiased">
       <body className="min-h-full flex flex-col">
-        <SiteHeader />
+        <Suspense fallback={null}>
+          <SiteHeader />
+        </Suspense>
         {children}
       </body>
     </html>
